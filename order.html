@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CorlSeat | Order</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background:#0f0f1a;
+    color:white;
+    margin:0;
+    padding:0;
+}
+header {
+    background:#141428;
+    padding:20px;
+    text-align:center;
+}
+header h1 {
+    color:#00f2ff;
+}
+.container {
+    padding:50px;
+    max-width:700px;
+    margin:auto;
+}
+.card {
+    background:#1c1c2e;
+    border-radius:15px;
+    padding:30px 20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+}
+.card img {
+    width:300px;
+    border-radius:15px;
+}
+.card h2 {
+    color:#00f2ff;
+    margin-bottom:10px;
+    text-align:center;
+}
+.card p {
+    font-size:20px;
+    margin:5px 0;
+    text-align:center;
+}
+.btn {
+    background:#00f2ff;
+    color:black;
+    padding:10px 25px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:bold;
+    cursor:pointer;
+    text-align:center;
+}
+.btn:hover {background:#00aabb;}
+.back-btn {
+    background:#888;
+}
+.back-btn:hover {background:#555;}
+.button-group {
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>CorlSeat Order Page</h1>
+</header>
+
+<div class="container">
+<div class="card">
+    <h2 id="product-name">Selected Product</h2>
+    <p id="product-price">Price</p>
+    <div class="button-group">
+        <a href="#" class="btn" id="checkout-btn">Proceed to Checkout</a>
+        <a href="products.html" class="btn back-btn">Back to Products</a>
+    </div>
+</div>
+</div>
+
+<script>
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const name = urlParams.get('name');
+const price = urlParams.get('price');
+const img = urlParams.get('img');
+
+if(name && price){
+
+    // Set Product Name
+    document.getElementById('product-name').textContent = name;
+
+    // Format price properly
+    const formattedPrice = "₱" + Number(price).toLocaleString();
+    document.getElementById('product-price').textContent = formattedPrice;
+
+    // Handle Image Properly
+    const productImg = document.getElementById('product-img');
+
+    if(img && img.trim() !== ""){
+        productImg.src = decodeURIComponent(img);
+        productImg.style.display = "block";
+    } else {
+        productImg.src = "https://via.placeholder.com/300x300?text=CorlSeat";
+        productImg.style.display = "block";
+    }
+
+    productImg.alt = name;
+
+    // Checkout link
+    document.getElementById('checkout-btn').href =
+        `checkout.html?name=${encodeURIComponent(name)}&price=${encodeURIComponent(price)}&img=${encodeURIComponent(img || "")}`;
+
+} else {
+    document.getElementById('product-name').textContent = "No product selected.";
+    document.getElementById('product-img').style.display = "none";
+    document.getElementById('checkout-btn').style.display = "none";
+}
+</script>
+</body>
+</html>
